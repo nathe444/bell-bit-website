@@ -63,6 +63,65 @@ export const servicesSection = {
   title: "Our Services",
 } as const;
 
+export const itOutsourcingSection = {
+  eyebrow: "IT Outsourcing & Maintenance",
+  title: "IT Outsourcing & Software Maintenance Package",
+  description:
+    "Keep your business running smoothly with reliable IT support, software maintenance, email and website management, printer support, server management, and data backup — tailored to your business needs.",
+  ctaLabel: "GET",
+} as const;
+
+export const itOutsourcingPackages = [
+  {
+    id: "basic",
+    name: "Basic Package",
+    price: "27,000",
+    currency: "birr",
+    period: "/month",
+    featured: false,
+    features: [
+      "Company IT Support & User Assistance",
+      "Technical Operations & Troubleshooting",
+      "Email Server Management",
+      "Software Maintenance",
+    ],
+  },
+  {
+    id: "standard",
+    name: "Standard Package",
+    price: "35,000",
+    currency: "birr",
+    period: "/month",
+    featured: false,
+    features: [
+      "Company IT Support & User Assistance",
+      "Email Server Management",
+      "Technical Operations & Troubleshooting",
+      "Software Maintenance",
+      "Domain & Website Management",
+      "Printer Maintenance & Technical Support / up to 5 printers",
+    ],
+  },
+  {
+    id: "premium",
+    name: "Premium Package",
+    price: "55,000",
+    currency: "birr",
+    period: "/month",
+    featured: true,
+    features: [
+      "All of Standard Package",
+      "Full Printer Maintenance & Technical Support",
+      "Server Maintenance & Management",
+      "Backup, Disaster Recovery & Business Continuity",
+      "Employee IT Training & Capacity Building",
+    ],
+  },
+] as const;
+
+export type ITOutsourcingPackage = (typeof itOutsourcingPackages)[number];
+export type ITOutsourcingPackageId = ITOutsourcingPackage["id"];
+
 export const servicePhases = [
   { id: "discover", label: "Discover" },
   { id: "design", label: "Design" },
@@ -617,6 +676,7 @@ export const team = {
 export const nav = [
   { label: "Work", href: "/#work" },
   { label: "Services", href: "/#services" },
+  { label: "IT Outsourcing", href: "/#it-outsourcing" },
   { label: "Contact Us", href: "/contact" },
 ] as const;
 

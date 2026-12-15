@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { ContactSection } from "@/components/ui/contact";
 import { Footer } from "@/sections/Footer/Footer";
 
@@ -16,7 +17,9 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      <ContactSection />
+      <Suspense fallback={null}>
+        <ContactSection />
+      </Suspense>
       <Footer />
     </>
   );

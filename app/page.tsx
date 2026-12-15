@@ -1,6 +1,7 @@
 import { Hero } from "@/sections/Hero/Hero";
 import { Trust } from "@/sections/Trust/Trust";
 import { Services } from "@/sections/Services/Services";
+import { ITOutsourcing } from "@/sections/ITOutsourcing/ITOutsourcing";
 import { Projects } from "@/sections/Projects/Projects";
 import { WhyBellBit } from "@/sections/WhyBellBit/WhyBellBit";
 import { Technology } from "@/sections/Technology/Technology";
@@ -31,6 +32,7 @@ export default function Home() {
       <Hero />
       <Trust />
       <Services />
+      <ITOutsourcing />
       <Projects />
       <WhyBellBit />
       <Technology />

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { useSearchParams } from "next/navigation";
 import { useId, useState, type FormEvent, type FocusEvent, type ReactNode } from "react";
-import { company, contact, contactPage } from "@/lib/content";
+import { company, contact, contactPage, itOutsourcingPackages } from "@/lib/content";
 import { heroSequence } from "@/sections/Hero/hero.config";
 import { Reveal } from "@/components/ui/Reveal";
 import { MagneticButton } from "@/components/ui/MagneticButton";
@@ -153,7 +154,18 @@ function validateField(name: keyof FormData, value: string): string | undefined 
 
 export function ContactSection() {
   const statusId = useId();
-  const [formData, setFormData] = useState<FormData>({ name: "", email: "", message: "" });
+  const searchParams = useSearchParams();
+  const packageParam = searchParams.get("package");
+  const selectedPackage = itOutsourcingPackages.find((pkg) => pkg.id === packageParam);
+  const initialMessage = selectedPackage
+    ? `I'm interested in the ${selectedPackage.name} (${selectedPackage.price} ${selectedPackage.currency}${selectedPackage.period}) for IT Outsourcing & Software Maintenance.`
+    : "";
+
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    message: initialMessage,
+  });
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [touched, setTouched] = useState<Partial<Record<keyof FormData, boolean>>>({});
   const [state, setState] = useState<FormState>("idle");
